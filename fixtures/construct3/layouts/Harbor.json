@@ -1,0 +1,7 @@
+{
+	"name": "Harbor",
+	"sid": 482913057746120,
+	"layers": [
+		{ "name": "Main", "instances": [ { "type": "Goblin", "x": 128, "y": 96 } ] }
+	]
+}

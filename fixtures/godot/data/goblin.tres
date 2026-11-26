@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3 uid="uid://c8q4n2x7vkm1d"]
+
+[ext_resource type="Script" path="res://scripts/enemy_data.gd" id="1_0abcd"]
+
+[resource]
+script = ExtResource("1_0abcd")
+display_name = "Goblin"
+category = "Enemies"
+health = 30
+damage = 4

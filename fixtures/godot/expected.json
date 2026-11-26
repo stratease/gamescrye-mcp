@@ -1,0 +1,12 @@
+{
+  "engine": "godot",
+  "records": [
+    { "type": "element", "name": "Goblin", "sync_key": "uid://c8q4n2x7vkm1d", "source": "data/goblin.tres" },
+    { "type": "element", "name": "Iron Sword", "sync_key": "uid://dy5b1m8wq3e6a", "source": "data/iron_sword.tres" },
+    { "type": "element", "name": "Healing Potion", "sync_key": "res://data/legacy_potion.tres", "source": "data/legacy_potion.tres" },
+    { "type": "element", "name": "Harbor", "sync_key": "uid://b3k7r9t2h4p5s", "source": "scenes/harbor.tscn" },
+    { "type": "category", "name": "Enemies", "sync_key": "category:Enemies", "source": "data/goblin.tres" },
+    { "type": "attribute", "name": "Health", "sync_key": "attribute:Health", "source": "data/goblin.tres" },
+    { "type": "attribute", "name": "Damage", "sync_key": "attribute:Damage", "source": "data/goblin.tres" }
+  ]
+}

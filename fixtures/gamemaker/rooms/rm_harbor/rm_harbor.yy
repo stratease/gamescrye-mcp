@@ -1,0 +1,24 @@
+{
+  "$GMRoom":"v1",
+  "%Name":"rm_harbor",
+  "creationCodeFile":"",
+  "inheritCode":false,
+  "inheritCreationOrder":false,
+  "inheritLayers":false,
+  "instanceCreationOrder":[
+    {"name":"inst_goblin_1","path":"rooms/rm_harbor/rm_harbor.yy",},
+  ],
+  "isDnd":false,
+  "layers":[
+    {"$GMRInstanceLayer":"","%Name":"Instances","name":"Instances","instances":[
+        {"$GMRInstance":"v1","%Name":"inst_goblin_1","name":"inst_goblin_1","objectId":{"name":"obj_goblin","path":"objects/obj_goblin/obj_goblin.yy",},"x":128.0,"y":96.0,},
+      ],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","visible":true,},
+  ],
+  "name":"rm_harbor",
+  "parent":{
+    "name":"Rooms",
+    "path":"folders/Rooms.yy",
+  },
+  "resourceType":"GMRoom",
+  "resourceVersion":"2.0",
+}

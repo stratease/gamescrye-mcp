@@ -1,0 +1,20 @@
+{
+  "$GMObject":"",
+  "%Name":"obj_orc",
+  "eventList":[],
+  "name":"obj_orc",
+  "overriddenProperties":[],
+  "parent":{
+    "name":"Enemies",
+    "path":"folders/Enemies.yy",
+  },
+  "parentObjectId":null,
+  "persistent":false,
+  "properties":[
+    {"$GMObjectProperty":"v1","%Name":"hp","filter":null,"listItems":[],"multiselect":false,"name":"hp","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"80","varType":0,},
+  ],
+  "resourceType":"GMObject",
+  "resourceVersion":"2.0",
+  "spriteId":null,
+  "visible":true,
+}

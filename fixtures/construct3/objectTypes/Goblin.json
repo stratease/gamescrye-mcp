@@ -1,0 +1,11 @@
+{
+	"name": "Goblin",
+	"plugin-id": "Sprite",
+	"isGlobal": false,
+	"instanceVariables": [
+		{ "name": "Health", "type": "number", "desc": "Hit points when spawned.", "initialValue": 30 },
+		{ "name": "Damage", "type": "number", "desc": "Damage per hit.", "initialValue": 4 }
+	],
+	"behaviors": [],
+	"effectTypes": []
+}

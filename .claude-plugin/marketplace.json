@@ -1,0 +1,16 @@
+{
+  "name": "gamescrye",
+  "owner": {
+    "name": "Gamescrye"
+  },
+  "metadata": {
+    "description": "Gamescrye's agent kit: read your game design document and sync your game project to it through reviewed proposals."
+  },
+  "plugins": [
+    {
+      "name": "gamescrye",
+      "source": "./",
+      "description": "Gamescrye game design document: read it, and sync your game project to it through reviewed proposals."
+    }
+  ]
+}

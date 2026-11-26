@@ -1,0 +1,11 @@
+{
+  "engine": "construct3",
+  "records": [
+    { "type": "element", "name": "Goblin", "sync_key": "objectTypes/Goblin", "source": "objectTypes/Goblin.json" },
+    { "type": "element", "name": "Iron Sword", "sync_key": "objectTypes/IronSword", "source": "objectTypes/IronSword.json" },
+    { "type": "element", "name": "Harbor", "sync_key": "layouts/Harbor", "source": "layouts/Harbor.json" },
+    { "type": "category", "name": "Enemies", "sync_key": "category:Enemies", "source": "families/Enemies.json" },
+    { "type": "attribute", "name": "Health", "sync_key": "attribute:Health", "source": "objectTypes/Goblin.json" },
+    { "type": "attribute", "name": "Damage", "sync_key": "attribute:Damage", "source": "objectTypes/Goblin.json" }
+  ]
+}

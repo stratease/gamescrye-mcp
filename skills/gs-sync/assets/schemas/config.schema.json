@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app.gamescrye.com/schemas/gs-sync/config.schema.json",
+  "title": "Gamescrye sync settings for the team (.gamescrye/config.json)",
+  "description": "Shared through the repository. Every setting has a default, so {} is a valid file.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The Gamescrye account this folder belongs to."
+    },
+    "project_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The Gamescrye project this folder syncs with."
+    },
+    "sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "content_types": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What a scan proposes.",
+          "properties": {
+            "game_data": {
+              "type": "boolean",
+              "default": true,
+              "description": "Stats and tables: items, enemies, abilities."
+            },
+            "scenes": {
+              "type": "boolean",
+              "default": true,
+              "description": "Scenes and levels."
+            },
+            "entities": {
+              "type": "boolean",
+              "default": true,
+              "description": "Characters and objects, even without numbers."
+            }
+          }
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Only scan these paths (empty: the engine guide's data paths). Glob patterns relative to the project folder, such as \"Assets/Data/**\".",
+          "default": []
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Never scan these paths, on top of the guide's ignore list. Glob patterns relative to the project folder, such as \"Assets/Data/**\".",
+          "default": []
+        },
+        "structural_changes": {
+          "enum": [
+            "all",
+            "elements_only"
+          ],
+          "default": "all",
+          "description": "all: the agent may propose creating or removing Categories and Attributes; elements_only: Elements only."
+        },
+        "removals": {
+          "enum": [
+            "propose",
+            "mark_missing",
+            "ignore"
+          ],
+          "default": "propose",
+          "description": "When a synced source disappears: propose removing its record, only mark it missing in the sync record and the summary, or ignore it."
+        },
+        "category_map": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Folder or type to Category name, such as {\"Assets/Enemies/\": \"Monsters\"}."
+        }
+      }
+    }
+  }
+}

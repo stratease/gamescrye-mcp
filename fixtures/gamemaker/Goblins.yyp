@@ -1,0 +1,12 @@
+{
+  "$GMProject":"",
+  "%Name":"Goblins",
+  "name":"Goblins",
+  "resourceType":"GMProject",
+  "resourceVersion":"2.0",
+  "resources":[
+    {"id":{"name":"obj_goblin","path":"objects/obj_goblin/obj_goblin.yy",},},
+    {"id":{"name":"obj_orc","path":"objects/obj_orc/obj_orc.yy",},},
+    {"id":{"name":"rm_harbor","path":"rooms/rm_harbor/rm_harbor.yy",},},
+  ],
+}

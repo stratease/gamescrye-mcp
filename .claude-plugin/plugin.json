@@ -1,0 +1,23 @@
+{
+  "name": "gamescrye",
+  "version": "1.0.0",
+  "description": "Read your Gamescrye game design document and sync your game project to it. Every change is a proposal you review in Gamescrye.",
+  "author": {
+    "name": "Gamescrye"
+  },
+  "license": "MIT",
+  "homepage": "https://app.gamescrye.com",
+  "keywords": [
+    "game design",
+    "gdd",
+    "mcp",
+    "unity",
+    "unreal",
+    "godot",
+    "gamemaker",
+    "construct"
+  ],
+  "privacyPolicyUrl": "https://gamescrye.com/privacy/",
+  "repository": "https://github.com/stratease/gamescrye-mcp",
+  "icon": ".claude-plugin/icon.png"
+}

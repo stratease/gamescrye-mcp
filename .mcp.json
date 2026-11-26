@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gamescrye": {
+      "type": "http",
+      "url": "${GAMESCRYE_MCP_URL:-https://app.gamescrye.com/mcp}"
+    }
+  }
+}

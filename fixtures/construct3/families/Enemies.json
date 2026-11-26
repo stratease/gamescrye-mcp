@@ -1,0 +1,9 @@
+{
+	"name": "Enemies",
+	"members": ["Goblin"],
+	"instanceVariables": [
+		{ "name": "Health", "type": "number", "initialValue": 10 }
+	],
+	"behaviors": [],
+	"effectTypes": []
+}

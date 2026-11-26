@@ -1,0 +1,21 @@
+{
+	"projectFormatVersion": 1,
+	"name": "Goblins",
+	"savedWithRelease": 410,
+	"objectTypes": {
+		"items": [
+			{ "name": "Goblin" },
+			{ "name": "IronSword" }
+		]
+	},
+	"families": {
+		"items": [
+			{ "name": "Enemies" }
+		]
+	},
+	"layouts": {
+		"items": [
+			{ "name": "Harbor" }
+		]
+	}
+}

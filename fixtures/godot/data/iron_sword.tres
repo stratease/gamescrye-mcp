@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3 uid="uid://dy5b1m8wq3e6a"]
+
+[ext_resource type="Script" path="res://scripts/weapon_data.gd" id="1_0efgh"]
+
+[resource]
+script = ExtResource("1_0efgh")
+display_name = "Iron Sword"
+category = "Weapons"
+damage = 6

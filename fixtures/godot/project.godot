@@ -1,0 +1,7 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Harbor Raiders"
+config/features=PackedStringArray("4.2", "Forward Plus")

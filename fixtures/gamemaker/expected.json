@@ -1,0 +1,11 @@
+{
+  "engine": "gamemaker",
+  "records": [
+    { "type": "element", "name": "Goblin", "sync_key": "objects/obj_goblin", "source": "objects/obj_goblin/obj_goblin.yy" },
+    { "type": "element", "name": "Orc", "sync_key": "objects/obj_orc", "source": "objects/obj_orc/obj_orc.yy" },
+    { "type": "element", "name": "Harbor", "sync_key": "rooms/rm_harbor", "source": "rooms/rm_harbor/rm_harbor.yy" },
+    { "type": "category", "name": "Enemies", "sync_key": "category:Enemies", "source": "objects/obj_goblin/obj_goblin.yy" },
+    { "type": "attribute", "name": "Health", "sync_key": "attribute:Health", "source": "objects/obj_goblin/obj_goblin.yy" },
+    { "type": "attribute", "name": "Damage", "sync_key": "attribute:Damage", "source": "objects/obj_goblin/obj_goblin.yy" }
+  ]
+}

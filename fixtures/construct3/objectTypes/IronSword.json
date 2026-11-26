@@ -1,0 +1,10 @@
+{
+	"name": "IronSword",
+	"plugin-id": "Sprite",
+	"isGlobal": false,
+	"instanceVariables": [
+		{ "name": "Damage", "type": "number", "desc": "Damage per swing.", "initialValue": 6 }
+	],
+	"behaviors": [],
+	"effectTypes": []
+}

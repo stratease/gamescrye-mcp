@@ -1,0 +1,11 @@
+{
+  "engine": "unreal",
+  "records": [
+    { "type": "element", "name": "Goblin", "sync_key": "/Game/Data/DT_Enemies:Goblin", "source": "Content/Data/DT_Enemies.csv" },
+    { "type": "element", "name": "Orc", "sync_key": "/Game/Data/DT_Enemies:Orc", "source": "Content/Data/DT_Enemies.csv" },
+    { "type": "element", "name": "Iron Sword", "sync_key": "/Game/Items/BP_IronSword", "source": "Content/Items/BP_IronSword.uasset" },
+    { "type": "category", "name": "Enemies", "sync_key": "category:Enemies", "source": "Content/Data/DT_Enemies.csv" },
+    { "type": "attribute", "name": "Health", "sync_key": "attribute:Health", "source": "Content/Data/DT_Enemies.csv" },
+    { "type": "attribute", "name": "Damage", "sync_key": "attribute:Damage", "source": "Content/Data/DT_Enemies.csv" }
+  ]
+}

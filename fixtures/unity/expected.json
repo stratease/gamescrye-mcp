@@ -1,0 +1,11 @@
+{
+  "engine": "unity",
+  "records": [
+    { "type": "element", "name": "Goblin", "sync_key": "3f1c9a7e5b2d4c60a8e1f4b7d9c20a11", "source": "Assets/Data/Goblin.asset" },
+    { "type": "element", "name": "Iron Sword", "sync_key": "7a4d2e8b1c9f4a3e8b6d5f0c2e1a9b22", "source": "Assets/Data/IronSword.asset" },
+    { "type": "category", "name": "Enemies", "sync_key": "category:Enemies", "source": "Assets/Data/Goblin.asset" },
+    { "type": "category", "name": "Weapons", "sync_key": "category:Weapons", "source": "Assets/Data/IronSword.asset" },
+    { "type": "attribute", "name": "Health", "sync_key": "attribute:Health", "source": "Assets/Data/Goblin.asset" },
+    { "type": "attribute", "name": "Damage", "sync_key": "attribute:Damage", "source": "Assets/Data/Goblin.asset" }
+  ]
+}

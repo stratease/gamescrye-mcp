@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b3k7r9t2h4p5s"]
+
+[ext_resource type="Resource" uid="uid://c8q4n2x7vkm1d" path="res://data/goblin.tres" id="1_goblin"]
+
+[node name="Harbor" type="Node2D"]
+
+[node name="GoblinSpawner" type="Marker2D" parent="."]
