@@ -2,6 +2,10 @@
   "$schema": "https://app.gamescrye.com/schemas/gs-sync/config.schema.json",
   "account_id": 12,
   "project_id": 345,
+  "offers": "once_per_session",
+  "summary_detail": "counts",
+  "scan_mode": "incremental",
+  "open_review": "ask",
   "sync": {
     "content_types": {
       "game_data": true,

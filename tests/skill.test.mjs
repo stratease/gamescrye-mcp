@@ -12,7 +12,7 @@ const skill = readFileSync(join(KIT, 'skills/gs-sync/SKILL.md'), 'utf8');
 const headings = [...skill.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
 
 test('the skill has a section for each workflow', () => {
-    for (const name of ['Connect', 'Read', 'Sync', 'Propose', 'Offers', 'Settings']) {
+    for (const name of ['Connect', 'Read', 'Status', 'Pull', 'Push', 'Sync', 'Propose', 'Offers', 'Settings']) {
         assert.ok(headings.includes(name), `missing "## ${name}"`);
     }
 });
@@ -32,7 +32,30 @@ test('the skill sends its version, as the server requires for scans', () => {
 });
 
 test('each reference the skill depends on exists', () => {
-    for (const path of ['references/config.md', 'references/sync-record.md', 'references/proposing.md', 'references/scanning.md']) {
+    for (const path of ['references/config.md', 'references/sync-record.md', 'references/proposing.md', 'references/scanning.md', 'references/pulling.md']) {
         assert.ok(skill.includes(path), `SKILL.md links ${path}`);
     }
+});
+
+test('the review link ends the reply as a bare URL, and open_review decides whether to open it', () => {
+    assert.match(skill, /last line/i);
+    assert.match(skill, /bare URL/i);
+    assert.match(skill, /open_review/);
+    for (const opener of ['open', 'xdg-open', 'wslview', 'explorer.exe', 'start']) assert.ok(skill.includes(`\`${opener}\``), opener);
+});
+
+test('pull writes spec files and never game code, and a record deleted in Gamescrye is asked about', () => {
+    assert.match(skill, /never changes game code/i);
+    assert.doesNotMatch(skill, /Nothing flows from Gamescrye into code on its own/);
+    assert.match(skill, /deleted in Gamescrye/i);
+    assert.match(skill, /never re-propose silently/i);
+    assert.match(skill, /\.gamescrye\/design\//);
+});
+
+test('the preferences are keys of config.json, with config.local.json as an optional personal override', () => {
+    const config = readFileSync(join(KIT, 'skills/gs-sync/references/config.md'), 'utf8');
+    assert.match(config, /just for me/i);
+    assert.match(config, /open_review/);
+    const connect = skill.slice(skill.indexOf('## Connect'), skill.indexOf('## Read'));
+    assert.doesNotMatch(connect, /to `\.gitignore`/i, 'Connect no longer edits .gitignore');
 });

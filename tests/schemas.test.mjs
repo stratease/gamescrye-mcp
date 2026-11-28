@@ -71,6 +71,11 @@ test('every team setting in the spec has its documented options and a default', 
     assert.deepEqual([sync.include.type, sync.exclude.type], ['array', 'array']);
     assert.deepEqual(sync.structural_changes.enum, ['all', 'elements_only']);
     assert.deepEqual(sync.removals.enum, ['propose', 'mark_missing', 'ignore']);
+    assert.deepEqual(team.properties.offers.enum, ['once_per_session', 'never']);
+    assert.deepEqual(team.properties.summary_detail.enum, ['counts', 'full_list']);
+    assert.deepEqual(team.properties.scan_mode.enum, ['incremental', 'full']);
+    assert.deepEqual(team.properties.open_review.enum, ['ask', 'always', 'never']);
+    assert.equal(team.properties.open_review.default, 'ask');
     assert.equal(sync.category_map.type, 'object');
     for (const key of ['structural_changes', 'removals']) assert.ok(sync[key].enum.includes(sync[key].default), key);
 });
@@ -80,13 +85,26 @@ test('every personal setting in the spec has its documented options and a defaul
     assert.deepEqual(props.offers.enum, ['once_per_session', 'never']);
     assert.deepEqual(props.summary_detail.enum, ['counts', 'full_list']);
     assert.deepEqual(props.scan_mode.enum, ['incremental', 'full']);
-    assert.deepEqual([props.offers.default, props.summary_detail.default, props.scan_mode.default], ['once_per_session', 'counts', 'incremental']);
+    assert.deepEqual(props.open_review.enum, ['ask', 'always', 'never']);
+    assert.deepEqual([props.offers.default, props.summary_detail.default, props.scan_mode.default, props.open_review.default], ['once_per_session', 'counts', 'incremental', 'ask']);
 });
 
 test('the shipped examples validate', () => {
     assert.deepEqual(validate(team, load('examples/config.json')), []);
     assert.deepEqual(validate(personal, load('examples/config.local.json')), []);
     assert.deepEqual(validate(record, load('examples/sync.json')), []);
+});
+
+test('the team file takes the preferences, and a record made by 1.0.0 still validates', () => {
+    assert.deepEqual(validate(team, { offers: 'never', summary_detail: 'full_list', scan_mode: 'full', open_review: 'always' }), []);
+    const v1 = { engine: 'unity', last_synced_at: '2026-11-20T15:04:05Z', entries: { k: { type: 'element', id: 812, hash: 'a'.repeat(64), state: 'linked' } } };
+    assert.deepEqual(validate(record, v1), [], 'version 1 has no version, rev, spec or gdd_as_of');
+    const v2 = { version: 2, engine: 'unity', gdd_as_of: '2026-11-20T15:04:05Z',
+        entries: { k: { type: 'element', id: 812, rev: '7.3c1f0a9b2e4d', spec: '.gamescrye/design/goblin-812.md', state: 'linked' } } };
+    assert.deepEqual(validate(record, v2), []);
+    assert.ok(validate(record, { ...v2, version: 3 }).length > 0, 'unknown version');
+    assert.ok(validate(record, { ...v2, gdd_as_of: 'yesterday' }).length > 0, 'cursor is a UTC timestamp');
+    assert.ok(validate(team, { open_review: 'sometimes' }).length > 0, 'unknown open_review option');
 });
 
 test('mistakes are refused', () => {

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://app.gamescrye.com/schemas/gs-sync/config.local.schema.json",
   "title": "Gamescrye sync settings for one person (.gamescrye/config.local.json)",
-  "description": "Personal: kept out of git. Overrides nothing in the team file; every setting has a default.",
+  "description": "Optional and personal: kept out of version control. Each key overrides the same key in config.json for this person; every setting has a default.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -32,6 +32,15 @@
       ],
       "default": "incremental",
       "description": "incremental: only what changed since the last sync; full: rescan everything."
+    },
+    "open_review": {
+      "enum": [
+        "ask",
+        "always",
+        "never"
+      ],
+      "default": "ask",
+      "description": "After a submission: ask before opening the review link with the operating system's opener, always open it, or never offer."
     }
   }
 }

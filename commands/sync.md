@@ -1,5 +1,8 @@
 ---
-description: Sync this game project to its Gamescrye design document
+description: Sync this game project with its Gamescrye design document, both ways
+argument-hint: '[what to sync: "only the enemies", "full rescan"]'
 ---
 
-Sync this game folder to its Gamescrye project with the gs-sync skill: read the engine guide with `get_engine_guide`, find what changed, check it with `preview_proposal`, show the user the summary, and submit with `submit_proposal` only after they say yes.
+Sync this game folder with its Gamescrye project with the gs-sync skill: run the status comparison, show the user one summary and ask once, pull Gamescrye's changes into spec files, then push the game's changes as a proposal. Ask once more for each record changed on both sides. Never change game code.
+
+The user's request, if any (narrow the sync to it): $ARGUMENTS

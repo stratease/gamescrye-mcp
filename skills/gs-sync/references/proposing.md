@@ -35,7 +35,7 @@ Descriptions are Gamescrye Markdown: paragraphs, `#` and `##` headings (deeper o
   "origin": "scan",
   "summary": "Sync: 1 new enemy, 1 stat change",
   "engine": "unity",
-  "client": { "skill_version": "1.0.0", "guide_version": "1.0.0", "invoked_via": "command" },
+  "client": { "skill_version": "1.1.0", "guide_version": "1.0.0", "invoked_via": "command" },
   "scan": { "mode": "incremental", "files": 2, "new": 1, "changed": 1, "removed": 0, "renamed": 0, "duration_ms": 5400 },
   "items": [
     { "ref": "troll", "action": "create", "type": "element", "name": "Troll", "sync_key": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",

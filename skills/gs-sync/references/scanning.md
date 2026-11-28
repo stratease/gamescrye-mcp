@@ -21,9 +21,10 @@ Keep a scan to the guide's data paths. Never read generated folders, caches, bui
 
 ## Matching against the design
 
-1. Ask `find_by_sync_keys` about every key you found.
+1. Ask `find_by_sync_keys` about every key you found. A key recorded `linked` in the sync record that comes back `unknown` was deleted in Gamescrye: it is not new. Ask the user (stop tracking it, or propose it again) and never re-propose silently.
 2. For `unknown` keys, search by name (`search_design`) before creating: a record made by hand in Gamescrye may already describe it. When one matches clearly, propose an update with that record's `id` and the `sync_key`, so the two become linked.
-3. When a match is unclear, ask the user rather than guess.
+3. When a match is unclear, ask the user rather than guess. A clear match to an Element that is only designed so far (a spec file from a pull, no sync key yet) is the same case: ask once whether they are the same, and a yes links them.
+4. A `linked` key whose source changed and whose `rev` also moved since the entry's is a conflict, not an update: `references/pulling.md` says how to ask.
 
 ## The summary
 

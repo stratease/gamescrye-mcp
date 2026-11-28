@@ -1,6 +1,6 @@
 # Gamescrye MCP
 
-The public home of [Gamescrye](https://app.gamescrye.com)'s MCP server for agents. The server is at `https://app.gamescrye.com/mcp`. This repository holds its agent kit: the `gamescrye` Claude Code plugin (with its own marketplace), the `gs-sync` skill, the connect, sync and settings commands, and the engine guides that let a coding agent read a Gamescrye game design document (GDD) and propose changes to it from a game project. The server itself is part of Gamescrye and is not in this repository.
+The public home of [Gamescrye](https://app.gamescrye.com)'s MCP server for agents. The server is at `https://app.gamescrye.com/mcp`. This repository holds its agent kit: the `gamescrye` Claude Code plugin (with its own marketplace), the `gs-sync` skill, the connect, settings, status, pull, push and sync commands, and the engine guides that let a coding agent read a Gamescrye game design document (GDD) and propose changes to it from a game project. The server itself is part of Gamescrye and is not in this repository.
 
 - [docs/server.md](docs/server.md): connecting, sign-in, protocol versions, limits and errors.
 - [docs/tools.md](docs/tools.md): every tool with its inputs and outputs.
@@ -10,7 +10,9 @@ The public home of [Gamescrye](https://app.gamescrye.com)'s MCP server for agent
 
 - **Reads your GDD.** The agent can list your projects, search Elements, Categories and Attributes, and read them, so it answers design questions with what your team wrote.
 - **Proposes, never writes.** Everything the agent suggests arrives in Gamescrye as Pending Changes. Nothing in your GDD changes until you review it and choose Apply.
-- **Syncs a game folder.** In a Unity, Godot, Unreal, GameMaker or Construct 3 project, `/gamescrye:sync` finds the design data (enemies, items, levels), compares it with your GDD and proposes what is new or changed. It remembers which file maps to which record, so the next sync proposes only the difference.
+- **Syncs a game folder, both ways.** In a Unity, Godot, Unreal, GameMaker or Construct 3 project, `/gamescrye:push` finds the design data (enemies, items, levels), compares it with your GDD and proposes what is new or changed. `/gamescrye:pull` brings Gamescrye's changes back as Markdown spec files in `.gamescrye/design/`, including Elements designed but not built yet; it never changes your game code. `/gamescrye:status` shows where the two differ and writes nothing, and `/gamescrye:sync` does status, pull and push in one go, asking once for the summary and once for each record changed on both sides. A sync record in `.gamescrye/sync.json` remembers which file maps to which record, so the next run handles only the difference.
+- **Commands take a request.** Type what you want after the command (`/gamescrye:sync only the enemies`). Settings live in `.gamescrye/config.json`, shared by your team; a personal override goes in `.gamescrye/config.local.json`.
+- **A clickable review link.** After a proposal, the agent ends its reply with the review link on its own line, and can open it for you (the `open_review` setting).
 
 ## Install
 
@@ -39,6 +41,7 @@ Every project's **Game Sync** page in Gamescrye shows these commands with that p
 
 - "Which enemies in our GDD have no Speed attribute yet?"
 - "Sync this Godot project with Gamescrye and show me what you would propose before you send it."
+- "/gamescrye:pull only the enemies"
 - "Add the three new bosses we just discussed to the GDD as Elements in the Bosses category."
 
 ## Troubleshooting

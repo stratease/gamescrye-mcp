@@ -26,7 +26,7 @@ export function files(dir = '') {
 export function frontmatter(text) {
     const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
     if (!match) return null;
-    return Object.fromEntries(match[1].split('\n').filter((line) => /^[a-z_]+:/.test(line))
+    return Object.fromEntries(match[1].split('\n').filter((line) => /^[a-z_-]+:/.test(line))
         .map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]));
 }
 
@@ -110,11 +110,20 @@ test('each skill has valid frontmatter, stays under 500 lines and links only to 
     }
 });
 
-test('the connect, sync and settings commands exist with a description and a body', () => {
-    for (const name of ['connect', 'sync', 'settings']) {
+test('the skill leaves the slash menu: the commands are how people invoke it', () => {
+    assert.equal(frontmatter(read('skills/gs-sync/SKILL.md'))['user-invocable'], 'false');
+});
+
+test('the six commands exist with a description, an argument hint and a body that takes the request', () => {
+    assert.deepEqual(readdirSync(join(KIT, 'commands')).sort(), ['connect.md', 'pull.md', 'push.md', 'settings.md', 'status.md', 'sync.md']);
+    for (const name of ['connect', 'settings', 'status', 'pull', 'push', 'sync']) {
         const text = read(`commands/${name}.md`);
-        assert.ok(frontmatter(text)?.description, `${name} description`);
-        assert.ok(text.replace(/^---\n[\s\S]*?\n---\n/, '').trim().length > 0, `${name} body`);
+        const meta = frontmatter(text);
+        assert.ok(meta?.description, `${name} description`);
+        assert.match(meta['argument-hint'] ?? '', /^'\[.*\]'$/, `${name} argument-hint`);
+        const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
+        assert.ok(body.trim().length > 0, `${name} body`);
+        assert.equal(body.split('$ARGUMENTS').length - 1, 1, `${name} places $ARGUMENTS once`);
     }
 });
 

@@ -9,7 +9,7 @@ Gamescrye's MCP server lets an agent read a project's game design document (GDD)
 | Protocol | MCP `2026-07-28` (`server/discover`), plus `2025-11-25` and `2025-06-18` (`initialize`) on the same URL |
 | Sign-in | OAuth 2.1 with PKCE, as a Gamescrye user |
 | Tools | 11 ([tools.md](tools.md)). Ten read, and `submit_proposal` is the only one that writes |
-| Prompts | `connect`, `sync` and `settings`, the plugin's commands as MCP prompts |
+| Prompts | `connect`, `settings`, `status`, `pull`, `push` and `sync`, the plugin's commands as MCP prompts. Each takes one optional `request` argument, the text you would type after the command |
 | Resources | Elements, as `gamescrye://projects/{project_id}/elements/{element_id}` (`text/markdown`) |
 
 ## Connecting

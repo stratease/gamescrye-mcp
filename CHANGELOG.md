@@ -2,6 +2,20 @@
 
 Each release is tagged `vX.Y.Z` in this repository and follows [semantic versioning](https://semver.org): patch for fixes and wording, minor for additions that keep working with what you have, major for a change you must act on. The version is in `.claude-plugin/plugin.json`, and the gs-sync skill reports it to the server as `client.skill_version`.
 
+## 1.1.0 - 2026-11-28
+
+Two-way sync, settings the team shares, and a clickable review link. Works with kit 1.0.0 folders and the current server.
+
+- **Pull, push, status.** `/gamescrye:status` compares the game and Gamescrye against the last sync and writes nothing. `/gamescrye:pull` brings Gamescrye's changes into the game folder as spec files under `.gamescrye/design/` (one Markdown file per Element, named `{name}-{id}.md`) and never changes game code. `/gamescrye:push` is what `/gamescrye:sync` did in 1.0.0: it proposes the game's changes for review. `/gamescrye:sync` is now status, then pull, then push, with one question for the summary and one for each conflict.
+- **A living GDD.** Elements designed in Gamescrye but not built yet are listed as "designed, not built". A record someone deleted in Gamescrye is no longer proposed again silently: the skill asks whether to stop tracking it or propose it again. A record changed on both sides is shown side by side for you to pick.
+- **Sync record version 2.** `.gamescrye/sync.json` gains `version`, a `rev` and `spec` per entry, and `gdd_as_of`. A version 1 file stays valid and is upgraded on the next run.
+- **Settings in the repository.** `offers`, `summary_detail` and `scan_mode` are now keys of `.gamescrye/config.json`, so the team shares them. `.gamescrye/config.local.json` stays as an optional personal override that wins when present, so 1.0.0 folders keep working; it is created, with its `.gitignore` line, only when you ask for a setting "just for me". Connect no longer edits `.gitignore`.
+- **Review link.** The reply to a submission ends with the `review_url` alone on the last line as a bare URL, so terminals and chats make it clickable. The new `open_review` setting (`ask`, `always`, `never`) lets an agent with a shell open it for you.
+- **Command arguments.** Every command takes what you type after it (`/gamescrye:sync only the enemies`) with an `argument-hint`, and the server's MCP prompts take the same text as an optional `request` argument.
+- **One entry in the skills list.** The gs-sync skill is no longer user-invocable, so only the six commands appear in the slash menu; Claude still loads the skill by its description.
+- **Tool reference.** `counts` in `submit_proposal`, `preview_proposal` and `list_proposals` is now the number of rows a person reviews (an Element with its Categories and values is one), and a proposal a person reverted reads `reverted` in `list_proposals` and `get_proposal` ([docs/tools.md](docs/tools.md)).
+- **Fix.** The example sync record uses the `category:{Name}` key the engine guides prescribe.
+
 ## 1.0.0 - 2026-11-26
 
 The first public release of the Gamescrye agent kit, for the MCP server at `https://app.gamescrye.com/mcp`.

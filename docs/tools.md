@@ -66,7 +66,7 @@ Summarizes a project: its description, how many Elements, Categories and Attribu
 
 **Get Proposal Outcome** · Read-only
 
-Reports what became of each item of a proposal you submitted: pending, applied, declined, expired or discarded, with the record it names and its current rev (a create's new record once applied). Read it before the next sync to record new ids and stop re-proposing what the user declined.
+Reports what became of each item of a proposal you submitted: pending, applied, declined, expired, discarded or reverted (applied, then undone by the person), with the record it names and its current rev (a create's new record once applied). Read it before the next sync to record new ids and stop re-proposing what the user declined; a reverted item is treated as declined, and its record shows the live truth.
 
 **Input**
 
@@ -129,14 +129,14 @@ Lists the Gamescrye projects you can work in, with their accounts. Use it to fin
 
 **List My Proposals** · Read-only
 
-Lists the proposals you submitted in a project, newest first: pending ones by default, or those with the status you name. Use get_proposal for what became of each item.
+Lists the proposals you submitted in a project, newest first: pending ones by default, or those with the status you name (a reverted one was applied and then undone by the person). counts are rows the person reviews, not items. Use get_proposal for what became of each item.
 
 **Input**
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `project_id` | integer (1–∞) | yes | The project to work in, from list_projects or .gamescrye/config.json. |
-| `status` | one of `pending`, `applied`, `declined`, `expired`, `discarded` |  |  |
+| `status` | one of `pending`, `applied`, `declined`, `expired`, `discarded`, `reverted` |  |  |
 | `cursor` | string (0–500 chars) |  | The next_cursor from the previous page. Omit for the first page. |
 
 **Output:** `proposals`, `next_cursor`.
@@ -145,7 +145,7 @@ Lists the proposals you submitted in a project, newest first: pending ones by de
 
 **Preview Proposal** · Read-only
 
-Checks a submit_proposal call without saving anything: the counts it would create, the items it would skip because they already wait for review, every problem to fix, what each delete also removes, and whether the plan allows another proposal now. Takes the same input as submit_proposal without idempotency_key. Preview first, show the user the result, and submit after they agree.
+Checks a submit_proposal call without saving anything: the rows the person would review (a record is one row, with its category links and attribute values inside it), the items it would skip because they already wait for review, every problem to fix, what each delete also removes, and whether the plan allows another proposal now. Takes the same input as submit_proposal without idempotency_key. Preview first, show the user the result, and submit after they agree.
 
 **Input**
 
@@ -185,7 +185,7 @@ Searches a project's Elements, Categories and Attributes by name and description
 
 **Submit Proposal for Review** · Writes (needs `mcp:write`)
 
-Proposes changes to a project's Elements, Categories and Attributes for the user to review. Nothing changes until they apply it at review_url. Ask the user before submitting. Each item is a create, an update or a delete; updates and deletes send the base_rev you read with get_records, and a record that changed since is refused stale (read it again). Up to 200 items; send larger syncs in batches with different idempotency keys. Items already waiting for review are skipped and listed. Give an item a sync_key (with engine) when it comes from a game file, so the next sync finds it again.
+Proposes changes to a project's Elements, Categories and Attributes for the user to review. Nothing changes until they apply it at review_url. Ask the user before submitting. Each item is a create, an update or a delete; updates and deletes send the base_rev you read with get_records, and a record that changed since is refused stale (read it again). Up to 200 items; send larger syncs in batches with different idempotency keys. Items already waiting for review are skipped and listed. Give an item a sync_key (with engine) when it comes from a game file, so the next sync finds it again. The answer's counts are the rows the person reviews: a record is one row, and the category links and attribute values sent with it count inside that row.
 
 **Input**
 

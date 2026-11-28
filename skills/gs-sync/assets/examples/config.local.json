@@ -1,5 +1,5 @@
 {
   "offers": "never",
   "summary_detail": "full_list",
-  "scan_mode": "incremental"
+  "open_review": "always"
 }
