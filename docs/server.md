@@ -16,22 +16,37 @@ Gamescrye's MCP server lets an agent read a project's game design document (GDD)
 
 - **Claude Code:** install the plugin ([README](../README.md#install)), or add the server alone with `claude mcp add --transport http gamescrye https://app.gamescrye.com/mcp`. Then run `/mcp` to sign in.
 - **claude.ai and Claude Desktop:** Settings, Connectors, Add Custom Connector, with the URL above.
+- **Codex:** `codex mcp add gamescrye --url https://app.gamescrye.com/mcp`, which signs in at once; `codex mcp login gamescrye` signs in again.
+- **Gemini CLI:** the kit's extension (`gemini extensions install https://github.com/stratease/gamescrye-mcp`), or `gemini mcp add --scope user --transport http gamescrye https://app.gamescrye.com/mcp`. Then `/mcp auth gamescrye`.
+- **Antigravity CLI:** the kit's plugin (`agy plugin install https://github.com/stratease/gamescrye-mcp`), or the URL under `mcpServers` in `~/.gemini/config/mcp_config.json`.
 - **Any other MCP client:** add the URL as an HTTP server. A client that speaks OAuth finds everything it needs from the server's first `401`.
 
 The MCP server is being rolled out account by account. Until it is on for your account, `/mcp` answers 404.
+
+### Client compatibility
+
+| Client | Registers by | Callback | Uses the skill as | Checked |
+| --- | --- | --- | --- | --- |
+| Claude Code | Metadata document | A loopback address on any port | `/gamescrye:sync` and the other plugin commands | Sign-in by hand; the skill in an opt-in evaluation |
+| claude.ai, Claude Desktop | Metadata document | Claude's HTTPS callback | The server's prompts | By hand |
+| Codex (0.169) | Metadata document `https://chatgpt.com/oauth/codex/client.json`; dynamic registration with `--oauth-client-registration dcr` | `http://127.0.0.1:<port>/callback`, or the address pasted back with `--no-browser` | `$gs-sync` | Automated against a local server: sign-in both ways, refresh, tool list and a tool call |
+| Gemini CLI | Dynamic registration (per its docs) | `http://localhost:<port>/oauth/callback` (per its docs) | The skill, by name or by asking | Gemini CLI 0.71.1 validates and installs the extension and finds the server and the skill; sign-in not yet checked |
+| Antigravity CLI | Metadata document (per its docs) | Antigravity's HTTPS callback (per its docs) | `/gs-sync` | Not yet |
+
+The server needs nothing client-specific: every client above uses the same discovery, the same consent page and the same token rules.
 
 ## Sign-in
 
 The server is an OAuth 2.1 protected resource, and Gamescrye is its authorization server.
 1. A request without a token gets `401` with `WWW-Authenticate: Bearer resource_metadata="https://app.gamescrye.com/.well-known/oauth-protected-resource/mcp"`.
 2. That document names the authorization server, whose metadata is at `/.well-known/oauth-authorization-server`.
-3. The client identifies itself in one of two ways. It can use an HTTPS `client_id` that serves a Client ID Metadata Document (Claude does this), or it can register at `POST /oauth/register` (RFC 7591). Clients are public: there are no client secrets.
+3. The client identifies itself in one of two ways. It can use an HTTPS `client_id` that serves a Client ID Metadata Document (Claude and Codex do this), or it can register at `POST /oauth/register` (RFC 7591). Clients are public: there are no client secrets.
 4. The browser opens `/oauth/authorize` with PKCE `S256`. Gamescrye's Connect page shows the person what the agent asks for. If they belong to several accounts, they also choose which ones the agent may reach.
 5. The client exchanges the code at `POST /oauth/token` with `resource=https://app.gamescrye.com/mcp`. Access tokens last 60 minutes, and refresh tokens last 30 days, rotating on every use.
 
 **Scopes.** `mcp:read` reads the person's accounts, projects and design records. `mcp:write` submits proposals. A token without `mcp:write` does not see `submit_proposal`.
 
-**Redirects** are HTTPS, or `http` on `localhost`, `127.0.0.1` or `[::1]`, on any port. That covers local agents such as Claude Code.
+**Redirects** are HTTPS, or `http` on `localhost`, `127.0.0.1` or `[::1]`, on any port. That covers local agents such as Claude Code, Codex and Gemini CLI. The host must match the registered one: `localhost` never stands in for `127.0.0.1`.
 
 **Revoking.** In Gamescrye, go to Profile, Connected Apps, or call `POST /oauth/revoke`. A connection ends at once.
 

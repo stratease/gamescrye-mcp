@@ -1,0 +1,11 @@
+{
+  "name": "gamescrye",
+  "version": "1.2.0",
+  "description": "Read your Gamescrye game design document and sync your game project to it. Every change is a proposal you review in Gamescrye.",
+  "mcpServers": {
+    "gamescrye": {
+      "type": "http",
+      "url": "https://app.gamescrye.com/mcp"
+    }
+  }
+}

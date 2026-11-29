@@ -44,7 +44,8 @@ function release(source, version) {
     const kit = join(source, 'agent-kit');
     const plugin = join(kit, '.claude-plugin/plugin.json');
     const old = JSON.parse(readFileSync(plugin, 'utf8')).version;
-    for (const path of [plugin, join(kit, 'skills/gs-sync/SKILL.md'), join(kit, 'skills/gs-sync/references/proposing.md')]) {
+    for (const path of [plugin, join(kit, 'gemini-extension.json'), join(kit, '.antigravity-plugin/plugin.json'),
+        join(kit, 'skills/gs-sync/SKILL.md'), join(kit, 'skills/gs-sync/references/proposing.md')]) {
         writeFileSync(path, readFileSync(path, 'utf8').replaceAll(`version ${old}`, `version ${version}`)
             .replaceAll(`"version": "${old}"`, `"version": "${version}"`).replaceAll(`skill_version: "${old}"`, `skill_version: "${version}"`)
             .replaceAll(`"skill_version": "${old}"`, `"skill_version": "${version}"`));

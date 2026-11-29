@@ -92,6 +92,26 @@ test('the MCP server defaults to production and GAMESCRYE_MCP_URL overrides it',
     assert.equal(server.url, '${GAMESCRYE_MCP_URL:-https://app.gamescrye.com/mcp}');
 });
 
+// The same repository installs in Gemini CLI (gemini-extension.json) and Antigravity CLI (.antigravity-plugin/ with
+// mcp_config.json). Both read skills/ as is; neither can expand the Claude URL override, so they name production and a
+// local server is added by hand (docs/features/mcp.md "Testing with a local agent").
+test('the Gemini extension and Antigravity plugin carry the kit\'s version and name the production MCP server', () => {
+    const { name, version, description } = json('.claude-plugin/plugin.json');
+    const gemini = json('gemini-extension.json');
+    assert.deepEqual([gemini.name, gemini.version, gemini.description], [name, version, description]);
+    // `url` with `type: "http"`: Gemini CLI 0.71 warns that `httpUrl` is deprecated.
+    assert.deepEqual(gemini.mcpServers, { gamescrye: { type: 'http', url: 'https://app.gamescrye.com/mcp' } });
+
+    const antigravity = json('.antigravity-plugin/plugin.json');
+    assert.deepEqual([antigravity.name, antigravity.version, antigravity.description], [name, version, description]);
+    assert.match(antigravity.name, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'Antigravity names are kebab-case');
+    const allowed = ['$schema', 'name', 'displayName', 'version', 'description', 'disabled', 'logo', 'suggestedPrompts', 'skills',
+        'author', 'homepage', 'repository', 'license', 'keywords', 'extensions'];
+    assert.deepEqual(Object.keys(antigravity).filter((key) => !allowed.includes(key)), [], 'the Antigravity schema refuses other fields');
+    assert.ok((antigravity.suggestedPrompts ?? []).length <= 3);
+    assert.deepEqual(json('mcp_config.json').mcpServers, { gamescrye: { url: 'https://app.gamescrye.com/mcp' } });
+});
+
 test('nothing sits in a top-level bin/, which claude.ai refuses', () => {
     assert.equal(existsSync(join(KIT, 'bin')), false);
 });

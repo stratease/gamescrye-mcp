@@ -2,6 +2,16 @@
 
 Each release is tagged `vX.Y.Z` in this repository and follows [semantic versioning](https://semver.org): patch for fixes and wording, minor for additions that keep working with what you have, major for a change you must act on. The version is in `.claude-plugin/plugin.json`, and the gs-sync skill reports it to the server as `client.skill_version`.
 
+## 1.2.0 - 2026-11-28
+
+Setup for Codex, Gemini CLI and Antigravity CLI, with the same skill. Works with kit 1.1.0 folders and the current server.
+
+- **Codex.** `codex mcp add gamescrye --url https://app.gamescrye.com/mcp` signs in at once, and `npx skills add stratease/gamescrye-mcp -g -a codex` installs the skill; type `$gs-sync`. Sign-in through Codex's own OAuth, a pasted callback (WSL), dynamic registration, token refresh and tool calls are checked against a real Codex 0.169. Codex's plugin marketplace reads this repository but cannot use its server URL, so the README gives the commands instead.
+- **Gemini CLI extension.** `gemini-extension.json` makes the repository a Gemini CLI extension (`gemini extensions install https://github.com/stratease/gamescrye-mcp`) with the server and the skill; Gemini CLI 0.71.1 validates it and finds both.
+- **Antigravity CLI plugin.** `.antigravity-plugin/plugin.json` and `mcp_config.json` make it an Antigravity CLI plugin (`agy plugin install https://github.com/stratease/gamescrye-mcp`).
+- **The skill outside Claude Code.** It names how each agent reaches it, shows the update command for the agent it runs in (the server now sends `codex`, `gemini` and `antigravity` beside `claude_code` and `other_agents`), and counts a prompt or `$gs-sync` as a command in `invoked_via`.
+- **Docs.** The README covers each agent's install, sign-in, updates, troubleshooting (sign-in from WSL or SSH, a missing keyring) and testing against a local server; `docs/server.md` adds each client's setup and a compatibility table.
+
 ## 1.1.0 - 2026-11-28
 
 Two-way sync, settings the team shares, and a clickable review link. Works with kit 1.0.0 folders and the current server.

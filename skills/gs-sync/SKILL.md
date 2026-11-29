@@ -6,11 +6,11 @@ user-invocable: false
 
 # Gamescrye Sync
 
-Gamescrye holds a game's design: **Elements** (the things in the game: items, enemies, characters, levels), **Categories** (how Elements are grouped) and **Attributes** (named fields with a value per Element). You read it through the `gamescrye` MCP server and propose changes. A person reviews every proposal in Gamescrye; nothing you send changes the design until they apply it.
+Gamescrye holds a game's design: **Elements** (the things in the game: items, enemies, characters, levels), **Categories** (how Elements are grouped) and **Attributes** (named fields with a value per Element). You read it through the Gamescrye MCP server (registered as `gamescrye` by the kit's installs, though an agent may show it under another name; its tools are `list_projects`, `search_design` and the others below) and propose changes. A person reviews every proposal in Gamescrye; nothing you send changes the design until they apply it.
 
-This is skill version 1.1.0. Send it as `client.skill_version: "1.1.0"` with every `submit_proposal` and `preview_proposal`; a scan without it is refused.
+This is skill version 1.2.0. Send it as `client.skill_version: "1.2.0"` with every `submit_proposal` and `preview_proposal`; a scan without it is refused.
 
-People reach this skill through the commands `/gamescrye:connect`, `settings`, `status`, `pull`, `push` and `sync`. The text after a command is the user's request: treat it as an instruction that narrows the work ("only the enemies", "full rescan"), and do the whole job when it is empty.
+People reach this skill through the commands `/gamescrye:connect`, `settings`, `status`, `pull`, `push` and `sync` in Claude Code, the server's prompts of the same names in other agents, or by naming the skill (`$gs-sync` in Codex, `/gs-sync` in Antigravity CLI). The examples below use the Claude Code names. The text after a command is the user's request: treat it as an instruction that narrows the work ("only the enemies", "full rescan"), and do the whole job when it is empty.
 
 ## Rules
 
@@ -133,7 +133,7 @@ A refused call returns `code` and `message`. Act on the code:
 | `invalid_items` | Each problem names its `ref` and `code`. Fix those items (`stale`: re-read and rebuild) and preview again. |
 | `nothing_to_propose` | Everything is already waiting for review. Say so and give the pending proposals' links. |
 | `proposal_limit_reached` | The plan's daily limit. Tell the user when they can send again (`retry_after` seconds) and offer the `upgrade_url`. |
-| `skill_update_required` | Show the user `update_commands` for their agent and stop. |
+| `skill_update_required` | Show the user the `update_commands` entry for the agent you run in (`claude_code`, `codex`, `gemini`, `antigravity`, otherwise `other_agents`) and stop. |
 | `too_many_changes` | Split the items into smaller submissions. |
 | `idempotency_conflict` | You reused an `idempotency_key` for different items: make a new key. |
 

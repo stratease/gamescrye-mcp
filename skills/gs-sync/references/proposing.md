@@ -11,7 +11,7 @@
 | `origin` | `scan`, `conversation` or `offer`. |
 | `summary` | One line for the reviewer (300 characters at most), such as "Sync of 3 new enemies and 2 stat changes". |
 | `engine` | Required when any item has a `sync_key`. |
-| `client` | `skill_version`, `guide_version`, and `invoked_via` (`command` for a slash command, `plain` otherwise). |
+| `client` | `skill_version`, `guide_version`, and `invoked_via` (`command` for a slash command, an MCP prompt or the skill named by the user, such as `$gs-sync`; `plain` otherwise). |
 | `scan` | For a scan: `mode` and the counts `files`, `new`, `changed`, `removed`, `renamed`, `duration_ms`. Counts only, never names or paths. |
 | `items` | 1 to 200. |
 
@@ -35,7 +35,7 @@ Descriptions are Gamescrye Markdown: paragraphs, `#` and `##` headings (deeper o
   "origin": "scan",
   "summary": "Sync: 1 new enemy, 1 stat change",
   "engine": "unity",
-  "client": { "skill_version": "1.1.0", "guide_version": "1.0.0", "invoked_via": "command" },
+  "client": { "skill_version": "1.2.0", "guide_version": "1.0.0", "invoked_via": "command" },
   "scan": { "mode": "incremental", "files": 2, "new": 1, "changed": 1, "removed": 0, "renamed": 0, "duration_ms": 5400 },
   "items": [
     { "ref": "troll", "action": "create", "type": "element", "name": "Troll", "sync_key": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",

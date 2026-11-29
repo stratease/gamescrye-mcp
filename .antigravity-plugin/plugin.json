@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gamescrye",
+  "displayName": "Gamescrye",
+  "version": "1.2.0",
+  "description": "Read your Gamescrye game design document and sync your game project to it. Every change is a proposal you review in Gamescrye.",
+  "author": {
+    "name": "Gamescrye"
+  },
+  "homepage": "https://app.gamescrye.com",
+  "repository": "https://github.com/stratease/gamescrye-mcp",
+  "license": "MIT",
+  "keywords": [
+    "game design",
+    "gdd",
+    "mcp",
+    "unity",
+    "unreal",
+    "godot",
+    "gamemaker",
+    "construct"
+  ],
+  "suggestedPrompts": [
+    "Link this game folder to my Gamescrye project",
+    "What changed between my game and Gamescrye?",
+    "Sync my game with Gamescrye"
+  ]
+}

@@ -25,10 +25,17 @@ test('the README has the sections the directory asks for', () => {
     }
 });
 
-test('install covers Claude Code, claude.ai and other agents', () => {
+test('install covers Claude Code, claude.ai, Codex, Gemini CLI, Antigravity CLI and other agents', () => {
     const install = section('Install') ?? '';
-    for (const client of ['Claude Code', 'claude.ai', 'Other agents']) assert.match(install, new RegExp(client), `no setup for ${client}`);
+    for (const client of ['Claude Code', 'claude.ai', 'Codex', 'Gemini CLI', 'Antigravity CLI', 'Other agents']) {
+        assert.match(install, new RegExp(`\\*\\*${client}\\*\\*`), `no setup for ${client}`);
+    }
     assert.match(install, /https:\/\/app\.gamescrye\.com\/mcp/);
+    // Each agent's own command, as Game Sync hands out (app/Mcp/KitCommands.php in Gamescrye).
+    assert.match(install, /codex mcp add gamescrye --url https:\/\/app\.gamescrye\.com\/mcp/);
+    assert.match(install, /npx skills add stratease\/gamescrye-mcp -g -a codex/);
+    assert.match(install, /gemini extensions install https:\/\/github\.com\/stratease\/gamescrye-mcp/);
+    assert.match(install, /agy plugin install https:\/\/github\.com\/stratease\/gamescrye-mcp/);
 });
 
 test('there are at least three example prompts', () => {

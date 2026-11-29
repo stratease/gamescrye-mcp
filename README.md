@@ -27,15 +27,40 @@ Run `/mcp` in a session and sign in to Gamescrye when the browser opens. Then `/
 
 **claude.ai** (and Claude Desktop): Settings, Connectors, Add Custom Connector, with the URL `https://app.gamescrye.com/mcp`. Sign in to Gamescrye when asked, and choose the accounts the connection may reach.
 
-**Other agents** (Cursor, Codex, Copilot and others that read skills):
+**Codex**
+
+```bash
+codex mcp add gamescrye --url https://app.gamescrye.com/mcp
+npx skills add stratease/gamescrye-mcp -g -a codex
+```
+
+`codex mcp add` opens the browser to sign in to Gamescrye right away; `codex mcp login gamescrye` signs in again later. Then type `$gs-sync` in a session, or just ask ("link this folder to my Gamescrye project"). Codex's plugin marketplace can read this repository but not its server entry, so use these commands instead of `codex plugin`.
+
+**Gemini CLI**
+
+```bash
+gemini extensions install https://github.com/stratease/gamescrye-mcp
+```
+
+The extension adds the MCP server and the gs-sync skill. Run `/mcp auth gamescrye` in a session to sign in.
+
+**Antigravity CLI**
+
+```bash
+agy plugin install https://github.com/stratease/gamescrye-mcp
+```
+
+The plugin adds the MCP server and the gs-sync skill; Antigravity asks you to sign in when it first connects. Type `/gs-sync` in a session, or just ask.
+
+**Other agents** (Cursor, Copilot and others that read skills):
 
 ```bash
 npx skills add stratease/gamescrye-mcp
 ```
 
-then add the MCP server `https://app.gamescrye.com/mcp` (HTTP) in the agent's settings.
+then add the MCP server `https://app.gamescrye.com/mcp` (HTTP) in the agent's settings. An agent that speaks MCP OAuth signs in by itself.
 
-Every project's **Game Sync** page in Gamescrye shows these commands with that project already filled in.
+Outside Claude Code, the server's prompts `connect`, `status`, `pull`, `push`, `sync` and `settings` are the same commands, in whatever form the agent shows MCP prompts. Every project's **Game Sync** page in Gamescrye shows these setups with that project already filled in.
 
 ## Example Prompts
 
@@ -47,10 +72,12 @@ Every project's **Game Sync** page in Gamescrye shows these commands with that p
 ## Troubleshooting
 
 - **"Project not found or not available to this connection."** The connection may reach only some of your accounts. Revoke it under Profile, Connected Apps in Gamescrye, then connect again and tick the account.
-- **The agent cannot see the Gamescrye tools.** Run `/mcp` in Claude Code (or open the connector in claude.ai) and sign in again; an expired or revoked connection asks for a new sign-in.
+- **The agent cannot see the Gamescrye tools.** Sign in again: `/mcp` in Claude Code, the connector in claude.ai, `codex mcp login gamescrye`, or `/mcp auth gamescrye` in Gemini CLI. An expired or revoked connection asks for a new sign-in.
+- **Sign-in never finishes.** The agent waits for the browser to come back to a local address on your machine (`http://127.0.0.1:…/callback`), which a browser elsewhere cannot reach: Codex in WSL with a Windows browser, over SSH, or in a container. In Codex, run `codex mcp login gamescrye --no-browser`, open the address it prints in any browser, allow, and paste the address the browser then fails to load back into Codex.
+- **`codex mcp logout` cannot delete tokens from the keyring.** Where there is no system keyring (WSL, most containers), add `mcp_oauth_credentials_store = "file"` to `~/.codex/config.toml` and sign in again.
 - **"Nothing was saved: this account's plan allows no more agent proposals today."** The Free plan accepts one agent proposal a day. The answer says when to try again, and paid plans have no limit.
 - **"This record changed since you read it."** Someone edited the record in Gamescrye after the agent read it. Ask the agent to sync again; it reads the new version first.
-- **"This gs-sync skill is older than the server accepts."** Update the kit with the commands in the answer (`claude plugin marketplace update gamescrye && claude plugin update gamescrye@gamescrye`, or `npx skills add stratease/gamescrye-mcp` again).
+- **"This gs-sync skill is older than the server accepts."** Update the kit with the command in the answer for your agent (see [Versions](#versions)).
 
 ## Privacy
 
@@ -67,7 +94,17 @@ Releases follow [semantic versioning](https://semver.org) and are tagged `vX.Y.Z
 - **Minor** releases add something, such as a command, a guide or a setting, and keep working with what you have.
 - **Major** releases need you to change something, such as a config file format or an older server feature that is gone.
 
-Claude Code installs a new version only when the version number changes. To update: `claude plugin marketplace update gamescrye && claude plugin update gamescrye@gamescrye`. Other agents: run `npx skills add stratease/gamescrye-mcp` again. When the server needs a newer skill, it refuses a sync and says which commands to run.
+Claude Code installs a new version only when the version number changes. To update:
+
+| Agent | Command |
+| --- | --- |
+| Claude Code | `claude plugin marketplace update gamescrye && claude plugin update gamescrye@gamescrye` |
+| Codex | `npx skills add stratease/gamescrye-mcp -g -a codex` |
+| Gemini CLI | `gemini extensions update gamescrye` |
+| Antigravity CLI | `agy plugin install https://github.com/stratease/gamescrye-mcp` |
+| Other agents | `npx skills add stratease/gamescrye-mcp` |
+
+When the server needs a newer skill, it refuses a sync and lists these commands.
 
 ## Contributing
 
@@ -86,3 +123,18 @@ claude plugin marketplace add ./gamescrye-mcp
 claude plugin install gamescrye@gamescrye
 GAMESCRYE_MCP_URL=http://localhost:8123/mcp claude
 ```
+
+The other agents' packages always name production, so add the local server and the skill separately:
+
+```bash
+# Codex
+codex mcp add gamescrye --url http://localhost:8123/mcp
+npx skills add ./gamescrye-mcp -g -a codex
+# Gemini CLI (then /mcp auth gamescrye)
+gemini mcp add --scope user --transport http gamescrye http://localhost:8123/mcp
+npx skills add ./gamescrye-mcp -g -a gemini-cli
+# Antigravity CLI: add { "mcpServers": { "gamescrye": { "url": "http://localhost:8123/mcp" } } } to ~/.gemini/config/mcp_config.json
+npx skills add ./gamescrye-mcp -g -a antigravity-cli
+```
+
+Use the server's host exactly as it is configured (`localhost`, not `127.0.0.1`): any other host name is refused.
