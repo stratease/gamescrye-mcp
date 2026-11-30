@@ -1,6 +1,6 @@
 ---
 engine: construct3
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: ["project.c3proj"]
 data_globs: ["objectTypes/*.json", "families/*.json", "layouts/*.json", "files/*.json", "files/*.csv"]
@@ -63,5 +63,5 @@ Describe the game as a designer would. Do not paste JSON or file paths into desc
 - Construct uses names as ids. Renaming an object type, family or layout changes its sync key.
 - Values set in event sheets or in a layout's instance overrides are not read. Only the object type's own `initialValue` is.
 - A `.c3p` archive and a cloud-only project cannot be scanned.
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.

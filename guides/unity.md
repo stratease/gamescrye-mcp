@@ -1,6 +1,6 @@
 ---
 engine: unity
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: ["ProjectSettings/ProjectVersion.txt", "Assets/**/*.meta"]
 data_globs: ["Assets/**/*.asset", "Assets/**/*.prefab", "Assets/**/*.unity", "Assets/**/*.json", "Assets/**/*.csv"]
@@ -75,5 +75,5 @@ Describe the game as a designer would. Do not paste YAML, GUIDs or file paths in
 - You read only text-serialized YAML assets. If the project uses Force Text off (binary), nothing is readable.
 - Values set on a prefab instance inside a scene are overrides; read the base prefab, not the override list.
 - Data held only in code, in a database or in an Addressables catalog is not visible here. Ask the user where it lives.
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.

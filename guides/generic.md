@@ -1,6 +1,6 @@
 ---
 engine: generic
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: []
 data_globs: ["**/*.json", "**/*.csv", "**/*.yaml", "**/*.yml", "**/*.toml", "**/*.md", "docs/**/*"]
@@ -60,6 +60,6 @@ Describe the game as a designer would. Do not paste code, file paths or raw JSON
 
 ## Limits
 
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.
 - When a file is unclear, ask the user rather than guessing what it means.

@@ -1,6 +1,6 @@
 ---
 engine: gamemaker
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: ["*.yyp"]
 data_globs: ["objects/*/*.yy", "rooms/*/*.yy", "datafiles/**/*.json", "datafiles/**/*.csv", "scripts/**/*.gml"]
@@ -62,5 +62,5 @@ Describe the game as a designer would. Do not paste `.yy` text, GML or file path
 - Values set in code at run time cannot be known without reading the GML. Read the Create event only for plain assignments of numbers and text.
 - Instance overrides inside a room are not read; the object's own values are.
 - A resource's name stays its key, but its folder can change in the IDE without touching the key.
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.

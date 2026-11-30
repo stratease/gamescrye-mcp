@@ -35,7 +35,7 @@ Descriptions are Gamescrye Markdown: paragraphs, `#` and `##` headings (deeper o
   "origin": "scan",
   "summary": "Sync: 1 new enemy, 1 stat change",
   "engine": "unity",
-  "client": { "skill_version": "1.2.0", "guide_version": "1.0.0", "invoked_via": "command" },
+  "client": { "skill_version": "1.3.0", "guide_version": "1.0.0", "invoked_via": "command" },
   "scan": { "mode": "incremental", "files": 2, "new": 1, "changed": 1, "removed": 0, "renamed": 0, "duration_ms": 5400 },
   "items": [
     { "ref": "troll", "action": "create", "type": "element", "name": "Troll", "sync_key": "7a1b2c3d4e5f60718293a4b5c6d7e8f9",
@@ -50,4 +50,4 @@ Descriptions are Gamescrye Markdown: paragraphs, `#` and `##` headings (deeper o
 
 - Saved: `proposal_id`, `review_url`, `counts`, `accepted` (refs) and `skipped_pending` (refs already waiting for review, with their proposal).
 - Refused: nothing is saved. See the refusal table in SKILL.md. `invalid_items` lists every problem at once, each with its `ref`.
-- Limits: 200 items, 400 creates and 1,000 changes in all (links and values count) per submission.
+- Limits: 1,000 items, 400 creates and 1,000 changes in all (links and values count) per submission. One run is one submission; `too_many_changes` means narrow the run.

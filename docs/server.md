@@ -85,7 +85,7 @@ Names, descriptions and attribute values are written by people. The server's ins
 | Requests per connection | 120 a minute |
 | Requests per address | 600 a minute |
 | Request body | 1 MiB |
-| Items per proposal | 200 |
+| Items per proposal | 1,000 (send one run as one proposal) |
 | Records created per proposal | 400 |
 | Rows per proposal, after deletes take their links and values | 1,000 |
 | Tool result | about 40,000 characters. `get_records` cuts a long description and returns the rest through `description_offset` |

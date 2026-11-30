@@ -1,6 +1,6 @@
 ---
 engine: godot
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: ["project.godot"]
 data_globs: ["**/*.tres", "**/*.tscn", "**/*.gd", "**/*.json", "**/*.csv"]
@@ -69,5 +69,5 @@ Describe the game as a designer would. Do not paste `.tres` text, UIDs or `res:/
 - Properties a resource leaves at their default are not written to the `.tres`. A missing `health` can mean "the script's default"; read the `@export` line in the script if the value matters, and say when you could not find it.
 - Binary `.res` and `.scn` files cannot be read.
 - Data built at runtime or stored in a database is not visible here. Ask the user where it lives.
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.

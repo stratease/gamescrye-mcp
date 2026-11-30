@@ -1,6 +1,6 @@
 ---
 engine: unreal
-version: "1.0.0"
+version: "1.0.1"
 minimum_skill_version: "1.0.0"
 detect: ["*.uproject"]
 data_globs: ["Config/*.ini", "Content/**/*.csv", "Content/**/*.json", "Content/**/*.uasset", "Content/**/*.umap"]
@@ -66,5 +66,5 @@ Describe the game as a designer would. Do not paste CSV rows, object paths or IN
 - Anything stored only in `.uasset` or `.umap` files is out of reach: Blueprint defaults, Data Asset values, curves, level contents. Say so in the summary and ask the user for a text export when the values matter (Content Browser: right-click a DataTable, Export as CSV or JSON).
 - When the Unreal editor MCP server is available in this session, it can read what binary assets hold. Use it for those values and ask the user before relying on it, because it needs the editor open.
 - A table's path is derived from the export's location. If the user keeps exports outside `Content/`, ask where the matching asset lives.
-- Propose at most 200 items in one submission; send larger scans in batches.
+- Propose a scan's changes in one submission (up to 1,000 items); when it is refused as too large, narrow the scan.
 - Summaries describe what changes, by count, before you submit. Wait for the user's yes.

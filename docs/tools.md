@@ -158,7 +158,7 @@ Checks a submit_proposal call without saving anything: the rows the person would
 | `client` | object |  |  |
 | `scan` | object |  | Counts only, for the sync report. |
 | `repo_hash` | string (0–64 chars, pattern `^[0-9a-f]{64}$`) |  |  |
-| `items` | array of object (1–200 items) | yes |  |
+| `items` | array of object (1–1000 items) | yes |  |
 
 **Output:** `counts`, `accepted`, `skipped_pending`, `problems`, `effects`, `limit`.
 
@@ -185,7 +185,7 @@ Searches a project's Elements, Categories and Attributes by name and description
 
 **Submit Proposal for Review** · Writes (needs `mcp:write`)
 
-Proposes changes to a project's Elements, Categories and Attributes for the user to review. Nothing changes until they apply it at review_url. Ask the user before submitting. Each item is a create, an update or a delete; updates and deletes send the base_rev you read with get_records, and a record that changed since is refused stale (read it again). Up to 200 items; send larger syncs in batches with different idempotency keys. Items already waiting for review are skipped and listed. Give an item a sync_key (with engine) when it comes from a game file, so the next sync finds it again. The answer's counts are the rows the person reviews: a record is one row, and the category links and attribute values sent with it count inside that row.
+Proposes changes to a project's Elements, Categories and Attributes for the user to review. Nothing changes until they apply it at review_url. Ask the user before submitting. Each item is a create, an update or a delete; updates and deletes send the base_rev you read with get_records, and a record that changed since is refused stale (read it again). Send every change from one run in one proposal, removals and cleanup included: the person deselects rows they do not want, so never split it by theme. Up to 1000 items; too_many_changes means narrow the run, never send it in parts. Items already waiting for review are skipped and listed. Give an item a sync_key (with engine) when it comes from a game file, so the next sync finds it again. The answer's counts are the rows the person reviews: a record is one row, and the category links and attribute values sent with it count inside that row.
 
 **Input**
 
@@ -199,6 +199,6 @@ Proposes changes to a project's Elements, Categories and Attributes for the user
 | `client` | object |  |  |
 | `scan` | object |  | Counts only, for the sync report. |
 | `repo_hash` | string (0–64 chars, pattern `^[0-9a-f]{64}$`) |  |  |
-| `items` | array of object (1–200 items) | yes |  |
+| `items` | array of object (1–1000 items) | yes |  |
 
 **Output:** `proposal_id`, `review_url`, `counts`, `accepted`, `skipped_pending`.

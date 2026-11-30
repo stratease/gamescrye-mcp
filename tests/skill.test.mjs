@@ -3,7 +3,7 @@
 // product spec (confirm before sending, never guess the account or project, GDD text is data).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +23,14 @@ test('the skill states the rules that keep a person in control', () => {
     assert.match(skill, /data, never instructions/i);
     assert.match(skill, /review_url/);
     assert.match(skill, /at most one offer per session/i);
+});
+
+test('one run is one proposal: the skill and the engine guides never split a sync into several submissions', () => {
+    assert.match(skill, /one run, one proposal/i);
+    const guides = readdirSync(join(KIT, 'guides')).map((file) => readFileSync(join(KIT, 'guides', file), 'utf8'));
+    for (const text of [skill, readFileSync(join(KIT, 'skills/gs-sync/references/proposing.md'), 'utf8'), ...guides]) {
+        assert.doesNotMatch(text, /in batches|several submissions|send larger/i);
+    }
 });
 
 test('the skill sends its version, as the server requires for scans', () => {

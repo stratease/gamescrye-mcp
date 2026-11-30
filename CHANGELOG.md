@@ -2,6 +2,14 @@
 
 Each release is tagged `vX.Y.Z` in this repository and follows [semantic versioning](https://semver.org): patch for fixes and wording, minor for additions that keep working with what you have, major for a change you must act on. The version is in `.claude-plugin/plugin.json`, and the gs-sync skill reports it to the server as `client.skill_version`.
 
+## 1.3.0 - 2026-11-30
+
+One sync is one proposal. Works with kit 1.2.0 folders and the current server.
+
+- **One run, one proposal.** A sync, push or request sends everything it would change in a single proposal, removals and template cleanup included, instead of splitting it by theme; the person unticks the rows they do not want. A run the server refuses as too large (`too_many_changes`) is narrowed, never sent in parts.
+- **Bigger submissions.** The server takes up to 1,000 items in one `submit_proposal` (was 200), up to its existing limits of 400 creates and 1,000 changes, so the engine guides no longer batch a scan.
+- **Short titles.** The proposal summary is one line of at most 80 characters, because Gamescrye shows it as the proposal's title.
+
 ## 1.2.0 - 2026-11-28
 
 Setup for Codex, Gemini CLI and Antigravity CLI, with the same skill. Works with kit 1.1.0 folders and the current server.
