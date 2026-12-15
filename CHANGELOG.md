@@ -2,6 +2,12 @@
 
 Each release is tagged `vX.Y.Z` in this repository and follows [semantic versioning](https://semver.org): patch for fixes and wording, minor for additions that keep working with what you have, major for a change you must act on. The version is in `.claude-plugin/plugin.json`, and the gs-sync skill reports it to the server as `client.skill_version`.
 
+## 1.3.1 - 2026-12-14
+
+A clear next step for a new account. Works with kit 1.3.0 folders and the current server.
+
+- **No project yet.** When `list_projects` returns nothing, Connect says the account has no project, to create one at https://app.gamescrye.com (it takes one field) and to run `/gamescrye:connect` again, then stops instead of guessing. Gamescrye's Connect page now asks a new person to name their game while they connect, so this mostly reaches accounts made before that.
+
 ## 1.3.0 - 2026-11-30
 
 One sync is one proposal. Works with kit 1.2.0 folders and the current server.

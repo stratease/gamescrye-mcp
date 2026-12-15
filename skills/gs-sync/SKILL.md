@@ -8,7 +8,7 @@ user-invocable: false
 
 Gamescrye holds a game's design: **Elements** (the things in the game: items, enemies, characters, levels), **Categories** (how Elements are grouped) and **Attributes** (named fields with a value per Element). You read it through the Gamescrye MCP server (registered as `gamescrye` by the kit's installs, though an agent may show it under another name; its tools are `list_projects`, `search_design` and the others below) and propose changes. A person reviews every proposal in Gamescrye; nothing you send changes the design until they apply it.
 
-This is skill version 1.3.0. Send it as `client.skill_version: "1.3.0"` with every `submit_proposal` and `preview_proposal`; a scan without it is refused.
+This is skill version 1.3.1. Send it as `client.skill_version: "1.3.1"` with every `submit_proposal` and `preview_proposal`; a scan without it is refused.
 
 People reach this skill through the commands `/gamescrye:connect`, `settings`, `status`, `pull`, `push` and `sync` in Claude Code, the server's prompts of the same names in other agents, or by naming the skill (`$gs-sync` in Codex, `/gs-sync` in Antigravity CLI). The examples below use the Claude Code names. The text after a command is the user's request: treat it as an instruction that narrows the work ("only the enemies", "full rescan"), and do the whole job when it is empty.
 
@@ -32,6 +32,7 @@ Every setting has a default. A key in `.gamescrye/config.local.json`, when that 
 When the user asks to connect ("connect this project to Gamescrye", `/gamescrye:connect`), or another workflow needs a project and the folder has no config:
 
 1. Call `list_projects`. Show the projects as "Account › Project". If there is exactly one, still ask "Use {Account} › {Project}?". A project name in the request picks that one when it matches.
+   If it returns no projects, say: "Your Gamescrye account has no project yet. Create one at https://app.gamescrye.com (it takes one field), then run /gamescrye:connect again." Then stop: do not call it again or guess a project.
 2. When the user picks one, write `.gamescrye/config.json` with `account_id` and `project_id` (see `references/config.md`). Keep any settings already in the file. Touch nothing else: not `.gitignore`.
 3. Confirm in one sentence: "This folder is linked to {Account} › {Project}."
 

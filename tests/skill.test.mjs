@@ -67,3 +67,11 @@ test('the preferences are keys of config.json, with config.local.json as an opti
     const connect = skill.slice(skill.indexOf('## Connect'), skill.indexOf('## Read'));
     assert.doesNotMatch(connect, /to `\.gitignore`/i, 'Connect no longer edits .gitignore');
 });
+
+test('Connect stops with the way forward when the account has no project yet', () => {
+    const connect = skill.slice(skill.indexOf('## Connect'), skill.indexOf('## Read'));
+    // A new account has no project: the skill must say how to make one and connect again, never loop or guess.
+    assert.match(connect, /no project yet/i);
+    assert.match(connect, /https:\/\/app\.gamescrye\.com/);
+    assert.match(connect, /\/gamescrye:connect again/);
+});
